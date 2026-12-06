@@ -1,4 +1,4 @@
-const C="inspecao-oae-v19";
+const C="inspecao-oae-v21";
 const A=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png"];
 async function baixa(c,u){let r=await fetch(new Request(u,{cache:"reload"}));if(!r.ok)throw new Error(u);if(r.redirected)r=new Response(await r.blob(),{status:200,headers:r.headers});await c.put(u,r)}
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(A.map(u=>baixa(c,u)))));self.skipWaiting()});
